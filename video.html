@@ -30,369 +30,8 @@
          VIDEO PAGE CSS
          ========================================= -->
 
-    <style>
-        /* =========================================
-           PAGE RESET
-           ========================================= */
-
-        body.video-page {
-            margin: 0;
-            padding: 0;
-        }
-
-        body.video-page section {
-            margin-top: 0;
-        }
-
-
-        /* INTERNAL HERO */
-
-        .egos-internal-hero {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 320px;
-            margin: 0;
-            overflow: hidden;
-        }
-
-        .egos-internal-hero-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            width: 100%;
-            height: 100%;
-            background-position: center;
-            background-size: cover;
-            background-repeat: no-repeat;
-        }
-
-        @media only screen and (max-width: 767px) {
-  .egos-internal-hero-bg {
-        background-size: auto 160%;
-        background-position: 20% 40%;
-    }
-}
-
-        .egos-internal-hero::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: rgba(0, 0, 0, 0.25);
-        }
-
-        .egos-internal-hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-        }
-
-        .egos-page-title-image {
-            display: block;
-            width: 200px;
-            max-width: 100%;
-            height: auto;
-            margin: 0 auto;
-            filter:
-                drop-shadow(0 0 4px rgba(255, 255, 255, 0.65))
-                drop-shadow(0 0 12px rgba(255, 255, 255, 0.45))
-                drop-shadow(0 0 24px rgba(255, 255, 255, 0.25));
-            animation: eGosTitleGlow 3s ease-in-out infinite;
-        }
-
-        @keyframes eGosTitleGlow {
-            0%, 100% {
-                filter:
-                    drop-shadow(0 0 6px rgba(255, 255, 255, 0.75))
-                    drop-shadow(0 0 16px rgba(255, 255, 255, 0.5))
-                    drop-shadow(0 0 30px rgba(255, 255, 255, 0.25));
-            }
-
-            50% {
-                filter:
-                    drop-shadow(0 0 9px rgba(255, 255, 255, 0.95))
-                    drop-shadow(0 0 22px rgba(255, 255, 255, 0.7))
-                    drop-shadow(0 0 40px rgba(255, 255, 255, 0.4));
-            }
-        }
-
-
-
-        /* =========================================
-           MEDIA SECTION AND BACKGROUND VIGNETTE
-           ========================================= */
-
-        .video-page .egos-media-section {
-            position: relative;
-            width: 100%;
-            margin: 0;
-            padding: 60px 0;
-            overflow: hidden;
-            background-position: center;
-            background-size: cover;
-            background-repeat: no-repeat;
-        }
-
-        .video-page .egos-media-section::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            background: radial-gradient(
-                ellipse at center,
-                rgba(0, 0, 0, 0.05) 10%,
-                rgba(0, 0, 0, 0.25) 50%,
-                rgba(0, 0, 0, 0.75) 100%
-            );
-            pointer-events: none;
-        }
-
-        .video-page .egos-media-container {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 1050px;
-            margin: 0 auto;
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-
-
-        /* =========================================
-           SECTION HEADINGS
-           ========================================= */
-
-        .video-page .egos-archive-heading {
-            width: 100%;
-            margin: 0 0 30px;
-            padding: 0;
-            text-align: center;
-        }
-
-        .video-page img.egos-page-title-image[alt="Featured"] {
-            width: 200px;
-            max-width: 90vw;
-            height: auto;
-            margin: 0 auto;
-        }
-
-        .video-page img.egos-page-title-image[alt="Archival"] {
-            width: 200px;
-            max-width: 90vw;
-            height: auto;
-            margin: 0 auto;
-        }
-
-
-        /* =========================================
-           FEATURED VIDEO
-           ========================================= */
-
-        .video-page .egos-featured-video {
-            width: 100%;
-            margin: 0 0 65px;
-            padding: 0;
-        }
-
-        .video-page .egos-featured-title {
-            margin: 0 0 18px;
-            padding: 0;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
-            font-family: "Exo", sans-serif;
-            font-size: 22px;
-            font-weight: 500;
-            line-height: 1.4;
-            letter-spacing: 1.5px;
-            text-align: center;
-            text-transform: uppercase;
-            opacity: 1;
-        }
-
-
-        /* =========================================
-           VIDEO ARCHIVE
-           ========================================= */
-
-        .video-page .egos-video-archive {
-            width: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
-        .video-page .egos-video-item {
-            width: 100%;
-            margin: 0 0 48px;
-            padding: 0;
-        }
-
-        .video-page .egos-video-item:last-child {
-            margin-bottom: 0;
-        }
-
-
-        /* =========================================
-           VIDEO FRAME
-           ========================================= */
-
-        .video-page .egos-video-frame {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background: #000000;
-        }
-
-        .video-page .egos-video-frame iframe {
-            position: absolute;
-            inset: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-
-        /* =========================================
-           VIDEO CAPTIONS
-           ========================================= */
-
-        .video-page .egos-video-caption {
-            margin: 12px 0 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        .video-page .egos-video-caption p {
-            margin: 0;
-            padding: 0;
-            color: rgba(255, 255, 255, 0.75);
-            font-family: "Exo", sans-serif;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-
-        /* =========================================
-           CONTACT SECTION
-           ========================================= */
-
-        .video-page .contact-area {
-            position: relative;
-            margin: 0;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-
-
-        /* =========================================
-           FOOTER
-           ========================================= */
-
-        .video-page .footer-logo img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
-
-
-        /* =========================================
-           TABLET
-           ========================================= */
-
-        @media (max-width: 991px) {
-            .video-page .egos-media-section {
-                padding: 50px 0;
-            }
-
-            .video-page .egos-internal-hero img.egos-page-title-image {
-                width: 320px;
-            }
-
-            .video-page img.egos-page-title-image[alt="Featured"] {
-                width: 160px;
-            }
-
-            .video-page img.egos-page-title-image[alt="Archival"] {
-                width: 160px;
-            }
-        }
-
-
-        /* =========================================
-           MOBILE
-           ========================================= */
-
-        @media (max-width: 767px) {
-            .video-page .egos-internal-hero {
-                height: 280px;
-            }
-
-            .video-page .egos-internal-hero-content {
-                padding: 15px;
-            }
-
-            .video-page .egos-internal-hero img.egos-page-title-image {
-                width: 160px;
-                max-width: 90vw;
-            }
-
-            .video-page .egos-media-section {
-                padding: 40px 0;
-            }
-
-            .video-page .egos-media-container {
-                padding-right: 15px;
-                padding-left: 15px;
-            }
-
-            .video-page .egos-archive-heading {
-                margin-bottom: 25px;
-            }
-
-            .video-page img.egos-page-title-image[alt="Featured"] {
-                width: 160px;
-            }
-
-            .video-page img.egos-page-title-image[alt="Archival"] {
-                width: 160px;
-            }
-
-            .video-page .egos-featured-video {
-                margin-bottom: 50px;
-            }
-
-            .video-page .egos-featured-title {
-                margin-bottom: 14px;
-                font-size: 17px;
-                letter-spacing: 1px;
-            }
-
-            .video-page .egos-video-item {
-                margin-bottom: 38px;
-            }
-
-            .video-page .egos-video-caption p {
-                font-size: 13px;
-            }
-
-            .video-page .contact-area {
-                background-position: center center;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .video-page .egos-page-title-image {
-                animation: none;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/video-page.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 
 
@@ -427,7 +66,7 @@
 
                         <!-- Logo -->
                         <a href="index.html" class="nav-brand">
-                            <img src="images/Logo.png" alt="e-Gos">
+                            <img src="images/Logo-png.webp" alt="e-Gos">
                         </a>
 
                         <!-- Mobile Navigation Toggle -->
@@ -506,12 +145,12 @@
 
         <div
             class="egos-internal-hero-bg"
-            style="background-image: url('images/g3header.jpg');">
+            style="background-image: url('images/g3header-jpg.webp');">
         </div>
 
         <div class="egos-internal-hero-content">
             <img
-                src="images/pagetitle5.png"
+                src="images/pagetitle5-png.webp"
                 alt="Video"
                 class="egos-page-title-image">
         </div>
@@ -526,7 +165,7 @@
 
     <section
         class="egos-media-section"
-        style="background-image: url('images/bgoption.jpg');">
+        style="background-image: url('images/bgoption-jpg.webp');">
 
         <div class="egos-media-container">
 
@@ -535,7 +174,7 @@
 
                 <div class="egos-archive-heading">
                     <img
-                        src="images/featured.png"
+                        src="images/featured-png.webp"
                         alt="Featured"
                         class="egos-page-title-image">
                 </div>
@@ -562,7 +201,7 @@
 
                 <div class="egos-archive-heading">
                     <img
-                        src="images/pagetitle (6).png"
+                        src="images/pagetitle (6)-png.webp"
                         alt="Archival"
                         class="egos-page-title-image">
                 </div>
@@ -652,7 +291,7 @@
     <section
         id="contact"
         class="contact-area section-padding-100 bg-img bg-overlay bg-fixed has-bg-img"
-        style="background-image: url('images/g7testlong.jpg');">
+        style="background-image: url('images/g7testlong-jpg.webp');">
 
         <div class="container">
             <div class="row">
@@ -693,7 +332,7 @@
 
                     <a href="index.html" class="footer-logo">
                         <img
-                            src="images/longlogomerge1.png"
+                            src="images/longlogomerge1-png.webp"
                             alt="e-Gos Productions">
                     </a>
 

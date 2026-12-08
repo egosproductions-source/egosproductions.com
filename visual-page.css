@@ -1,0 +1,343 @@
+
+        /* INTERNAL HERO */
+
+        .egos-internal-hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 320px;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .egos-internal-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+
+        .egos-internal-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .egos-internal-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .egos-page-title-image {
+            display: block;
+            width: 240px;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            filter:
+                drop-shadow(0 0 4px rgba(255, 255, 255, 0.65))
+                drop-shadow(0 0 12px rgba(255, 255, 255, 0.45))
+                drop-shadow(0 0 24px rgba(255, 255, 255, 0.25));
+            animation: eGosTitleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes eGosTitleGlow {
+            0%, 100% {
+                filter:
+                    drop-shadow(0 0 6px rgba(255, 255, 255, 0.75))
+                    drop-shadow(0 0 16px rgba(255, 255, 255, 0.5))
+                    drop-shadow(0 0 30px rgba(255, 255, 255, 0.25));
+            }
+
+            50% {
+                filter:
+                    drop-shadow(0 0 9px rgba(255, 255, 255, 0.95))
+                    drop-shadow(0 0 22px rgba(255, 255, 255, 0.7))
+                    drop-shadow(0 0 40px rgba(255, 255, 255, 0.4));
+            }
+        }
+
+        /* GALLERY SECTION */
+
+        .egos-visual-gallery {
+            position: relative;
+            width: 100%;
+padding: 60px 0 70px;
+            overflow: hidden;
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.45)
+                ),
+                url("../images/bgoption-jpg.webp");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .egos-visual-gallery::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(
+                ellipse at center,
+                transparent 10%,
+                rgba(0, 0, 0, 0.15) 50%,
+                rgba(0, 0, 0, 0.65) 100%
+            );
+            pointer-events: none;
+        }
+
+        .egos-media-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 25px;
+            box-sizing: border-box;
+        }
+
+         /* FEATURED / ARCHIVAL IMAGE HEADINGS */
+
+        .egos-section-heading {
+            width: 100%;
+            margin: 0 0 35px;
+            padding: 0;
+            text-align: center;
+        }
+
+     .egos-archive-heading {
+            width: 100%;
+            margin: 0 0 30px;
+            padding: 0;
+            text-align: center;
+        }
+
+        .egos-archive-heading img.egos-page-title-image {
+            width: 200px;
+            max-width: 100%;
+            height: auto;
+        }
+
+
+        /* ARTWORK GRID */
+
+        .egos-visual-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+            margin: 20px 0 40px;
+        }
+
+        .egos-visual-grid-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            min-width: 0;
+            overflow: hidden;
+            background: #000;
+            cursor: pointer;
+        }
+
+        .egos-visual-grid-item img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .egos-visual-grid-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ARTWORK LIGHTBOX */
+
+        .egos-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 20px 25px;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.94);
+        }
+
+        .egos-lightbox.is-open {
+            display: flex;
+        }
+
+        .egos-lightbox-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+            height: 100%;
+            max-width: 1200px;
+        }
+
+        .egos-lightbox-image {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 180px);
+            object-fit: contain;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+        }
+
+        .egos-lightbox-caption {
+            width: 100%;
+            padding: 0 10px;
+            box-sizing: border-box;
+            text-align: center;
+            color: #fff;
+            font-family: "Exo", sans-serif;
+        }
+
+        .egos-lightbox-title {
+            margin: 0 0 5px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .egos-lightbox-medium {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .egos-lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            z-index: 2;
+            padding: 5px 10px;
+            border: none;
+            background: transparent;
+            color: #fff;
+            font-size: 34px;
+            line-height: 1;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .egos-lightbox-close:hover {
+            opacity: 0.6;
+        }
+
+       
+        /* TABLET */
+
+        @media (max-width: 991px) {
+            .egos-archive-heading .egos-page-title-image {
+                width: 160px;
+            }
+
+            .egos-visual-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .egos-media-container {
+                padding-right: 15px;
+                padding-left: 15px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 767px) {
+            .egos-internal-hero {
+                height: 280px;
+            }
+
+            .egos-page-title-image {
+                width: 180px;
+            }
+
+.egos-visual-gallery {
+    padding: 40px 0 45px;
+    background-attachment: scroll;
+}     
+            .egos-archive-heading {
+                margin-bottom: 25px;
+            }
+
+            .egos-archive-heading .egos-page-title-image {
+                width: 160px;
+            }
+
+            .egos-media-container {
+                padding-right: 15px;
+                padding-left: 15px;
+            }
+
+            .egos-visual-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+                margin-top: 15px;
+                margin-bottom: 30px;
+            }
+
+            .egos-lightbox {
+                padding: 55px 12px 20px;
+            }
+
+            .egos-lightbox-image {
+                max-width: 100%;
+                max-height: calc(100vh - 190px);
+            }
+
+            .egos-lightbox-title {
+                font-size: 17px;
+            }
+
+            .egos-lightbox-medium {
+                font-size: 13px;
+            }
+
+            .egos-lightbox-close {
+                top: -38px;
+            }
+
+            /* Keep mobile footer logo at the left and at a controlled size */
+            body .footer-area .footer-logo {
+                width: 170px;
+                max-width: 100%;
+            }
+
+            body .footer-area .footer-logo img {
+                width: 100%;
+                max-width: 170px;
+            }
+        }
+                @media only screen and (max-width: 767px) {
+   .egos-internal-hero-bg {
+        background-size: auto 130% !important;
+        background-position: 10% 20% !important;
+    }
+}
+    
