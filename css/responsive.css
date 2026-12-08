@@ -74,3 +74,29 @@ button:hover, button:focus-visible, .btn:hover, .btn:focus-visible, .oneMusic-bt
 }
 @media(max-width:767px){.calendar-box {width:calc(100% - 20px);padding:8px;} .calendar-box .fc-toolbar {flex-wrap:wrap;gap:8px;} .home-social-button {min-width:120px;}}
 @media(prefers-reduced-motion:reduce){button,.btn,.oneMusic-btn,.header-social-links a,.home-social-button,.classynav > ul > li > a {transition:none!important;} .arrow {animation:none!important;}}
+
+/* Restore handwritten navigation and targeted contact/mobile refinements. */
+.header-area .classynav > ul > li > a {display:flex;align-items:center;justify-content:center;padding-left:8px;padding-right:8px;white-space:nowrap;color:#fff!important;}
+.header-area .classynav > ul > li > a .nav-title-art {display:block;width:68px;height:27px;object-fit:contain;flex:none;}
+.header-area .classynav > ul > li > a .nav-title-performance {width:94px;height:28px;transform:translateY(2px);}
+.header-area .classynav > ul > li > a .nav-title-video {width:65px;}
+.header-area .classynav > ul > li > a .nav-home-text {display:inline-block;min-width:64px;text-align:center;letter-spacing:1px;}
+.header-area .classynav > ul > li > a[href="index.html"] {padding-left:8px;padding-right:8px;}
+.contact-area a.oneMusic-btn:has(.contact-book-art) {display:inline-flex;align-items:center;justify-content:center;}
+.contact-book-art {display:block;width:62px;height:32px;object-fit:contain;filter:brightness(0);}
+.contact-area a.oneMusic-btn:hover .contact-book-art,.contact-area a.oneMusic-btn:focus .contact-book-art {filter:brightness(0) invert(1);}
+@media(max-width:991px){
+ .breakpoint-on .mobile-menu-logo img {filter:invert(1);}
+ .header-area .breakpoint-on .classynav > ul > li > a {justify-content:flex-start;padding-left:20px;min-height:40px;}
+ .header-area .breakpoint-on .classynav > ul > li > a .nav-home-text {text-align:left;}
+ body .egos-internal-hero.mobile-title-right,body .egos-internal-hero.mobile-title-left {justify-content:center!important;align-items:center!important;}
+ body .egos-internal-hero .egos-internal-hero-bg {background-image:url('../images/bgoption-jpg.webp')!important;background-position:center!important;background-size:cover!important;}
+ body .egos-internal-hero > .egos-internal-hero-content,body .egos-internal-hero > div.egos-page-title-image {position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0 20px!important;text-align:center!important;}
+ body .egos-internal-hero > div.egos-page-title-image {filter:none;animation:none;}
+ body .egos-internal-hero img.egos-page-title-image {display:block;margin:0 auto!important;max-width:80vw!important;max-height:150px;object-fit:contain;transform:none!important;}
+ body section#contact.contact-area {min-height:250px!important;padding:28px 0!important;background-size:cover!important;background-position:center!important;}
+ body section#contact.contact-area .section-heading {margin:0!important;}
+ body section#contact.contact-area .section-heading h2 {font-size:18px!important;margin:0!important;line-height:1.3;}
+ body section#contact.contact-area .oneMusic-btn {margin-top:10px!important;min-width:105px!important;height:36px!important;padding:0 12px!important;line-height:34px!important;}
+ body section#contact.contact-area .contact-book-art {width:49px;height:24px;}
+}
