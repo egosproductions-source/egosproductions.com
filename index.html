@@ -10,13 +10,14 @@
     <title>e-GoS Productions</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="images/egos-favicon.png?v=1">
+    <link rel="icon" href="img/core-img/favicon.ico">
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 
     
-<link rel="stylesheet" href="css/responsive.css?v=nav3">
+<link rel="stylesheet" href="css/home-featured.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
@@ -70,27 +71,27 @@
                                 <ul>
             
                                     <li>
-                                        <a href="index.html" class="egos-nav-art"><img src="images/nav-home.webp?v=2" alt="Home"></a>
+                                        <a href="index.html">Home</a>
                                     </li>
 
                                      <li>
-                                        <a href="audio.html" class="egos-nav-art"><img src="images/nav-audio.webp" alt="Audio"></a>
+                                        <a href="audio.html">Audio</a>
                                     </li>
                                      <li>
-                                        <a href="video.html" class="egos-nav-art"><img src="images/nav-video.webp" alt="Video"></a>
+                                        <a href="video.html">Video</a>
                                     </li>
                                      <li>
-                                        <a href="visual.html" class="egos-nav-art"><img src="images/nav-visual.webp" alt="Visual"></a>
+                                        <a href="visual.html"><img class="nav-visual-lettering" src="images/visual-png.webp" alt="Visual"></a>
                                     </li>
                                      <li>
-                                        <a href="performance.html" class="egos-nav-art"><img src="images/nav-performance.webp" alt="Performance"></a>
+                                        <a href="performance.html">Performance </a>
                                     </li>
                                     <li>
-                                        <a href="event.html" class="egos-nav-art"><img src="images/nav-event.webp" alt="Events"></a>
+                                        <a href="event.html">Events</a>
                                     </li>
 
                                     <li>
-                                        <a href="contact.html" class="egos-nav-art"><img src="images/nav-contact.webp" alt="Contact"></a>
+                                        <a href="contact.html">Contact</a>
                                     </li>
 
                                 </ul>
@@ -123,8 +124,9 @@
                 </a>
 
                             </div>
+<div class="mobile-menu-logo"><img src="images/longlogomerge1-png.webp" alt="e-GoS Productions"></div>
                             <!-- Nav End -->
-
+                        </div>
                         </div>
                     </nav>
 
@@ -164,20 +166,47 @@
         </div>
 
     </div>
-<div class="arrow bounce">
-
-</div>
+<a href="#featured" class="arrow bounce" aria-label="Scroll down to Featured" title="Scroll down"></a>
 </section>
 <!-- ##### Hero Area End ##### -->
     
-    <!-- hero arrow -->
-<a
-  href="#about"
-  class="arrow bounce"
-  aria-label="Scroll down to the about section"
-  title="Scroll down">
-</a>
-    
+    <section
+        id="featured" class="egos-media-section"
+        style="background-image: url('images/bgoption-jpg.webp');">
+
+        <div class="egos-media-container">
+
+            <!-- FEATURED -->
+            <div class="egos-featured-video">
+
+                <div class="egos-archive-heading">
+                    <img
+                        src="images/featured-png.webp"
+                        alt="Featured"
+                        class="egos-page-title-image">
+                </div>
+
+                <h2 class="egos-featured-title">
+                    Jazz Trillest — ABEG! Journey Within / I am Nothing and Everything
+                </h2>
+
+                <div class="egos-video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/7U6pNAmdOYc?si=IlTFw0VkJaj81ZWr"
+                        title="Jazz Trillest — ABEG! Journey Within / I am Nothing and Everything"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- Optional bio: add text inside the paragraph below. -->
+                <div class="egos-video-caption"><p></p></div>
+            </div>
+
+        </div>
+    </section>
+
 <!-- ##### Section ##### -->
 <section id="about" class="featured-artist-area section-padding-100 bg-img bg-overlay bg-fixed" style="background-image: url('images/g (6)-jpg.webp');">
 
@@ -255,12 +284,8 @@
 
         <div id="egos" class="carousel"></div>
 
-        <a href="https://www.instagram.com/egos.creative/"
-   class="egos-follow-button"
-   target="_blank"
-   rel="noopener noreferrer">
-    <img src="images/button-follow.webp?v=3" alt="Follow e-GoS on Instagram">
-</a>
+        <h2 class="home-follow-title"><img src="images/egos-follow-button-exact-png.webp" alt="Follow e-GoS"></h2>
+<div class="home-follow-social"><a class="home-social-button" href="https://www.instagram.com/egos.creative/" target="_blank" rel="noopener noreferrer"><i class="fa fa-instagram" aria-hidden="true"></i> Instagram</a><a class="home-social-button" href="https://www.youtube.com/@e-GosProductions" target="_blank" rel="noopener noreferrer"><i class="fa fa-youtube" aria-hidden="true"></i> YouTube</a><a class="home-social-button" href="https://open.spotify.com/artist/7BO0dsRrLZgyIqVinsUjnA" target="_blank" rel="noopener noreferrer"><i class="fa fa-spotify" aria-hidden="true"></i> Spotify</a></div>
 
     </div>
 
@@ -287,8 +312,9 @@
                     <h2>Get in touch</h2>
 
                     <a href="contact.html"
-                       class="egos-book-button mt-30">
-                       <img src="images/button-book.webp?v=3" alt="Book">
+                       class="btn oneMusic-btn mt-30 wow fadeInUp"
+                       data-wow-delay="300ms">
+                       Contact
                     </a>
 
                 </div>
