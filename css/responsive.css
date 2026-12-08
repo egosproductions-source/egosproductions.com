@@ -28,7 +28,7 @@
 
 /* Targeted hero and navigation adjustments. */
 @media (min-width: 992px) and (min-height: 501px) {
-  body .hero-area .hero-logo-container { transform: translateY(-225px); }
+  body .hero-area .hero-logo-container { transform: translateY(-212px); }
 }
 .breakpoint-on .classy-menu .classycloseIcon { display: none !important; }
 .breakpoint-on .classy-navbar .classy-navbar-toggler { position: relative; z-index: 1001; }
@@ -47,4 +47,31 @@
 @media (max-width:767px) and (max-height:500px) {
   body .hero-area .hero-logo-container { transform:translateY(-18vh) !important; }
 }
-.breakpoint-on .classy-navbar .classy-navbar-toggler:has(.navbarToggler.active) { position:fixed; top:18px; right:16px; }
+
+
+/* Approved artwork and motion adjustments. */
+.header-area .classynav a.egos-nav-art img { height: 20px; width: auto; max-width: 105px; object-fit: contain; vertical-align: middle; transition: opacity .3s ease; }
+.header-area .classynav a.egos-nav-art:hover img,
+.header-area .classynav a.egos-nav-art:focus img { opacity: .7; }
+.header-area .breakpoint-on .classynav a.egos-nav-art img { height: 20px; }
+.breakpoint-on .classy-navbar .classy-navbar-toggler { position: relative; z-index: 1001; flex-shrink: 0; }
+.breakpoint-on .navbarToggler span { transition: transform .3s ease, opacity .3s ease, top .3s ease; top: 0; }
+.hero-area .hero-image-effect { animation: egosSmoothRise 1.8s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes egosSmoothRise { from { opacity:0; transform:translate3d(0,65px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+.hero-area .single-hero-slide .slide-img { animation: egosBackgroundEntry 2.8s ease-out both, egosBackgroundFloat 18s ease-in-out 2.8s infinite; }
+@keyframes egosBackgroundEntry { from { transform:scale(1); } to { transform:scale(1.045); } }
+@keyframes egosBackgroundFloat { 0%,100% { transform:translate3d(0,0,0) scale(1.045); } 50% { transform:translate3d(.5%,-.5%,0) scale(1.065); } }
+body a.egos-follow-button { padding:0; min-width:0; width: min(100%, 280px); height:auto; line-height:0; border:0; background:transparent; }
+body a.egos-follow-button img { display:block; width:100%; height:auto; }
+body a.egos-follow-button:hover, body a.egos-follow-button:focus { background:transparent; filter:brightness(1.15); }
+body a.egos-book-button img { height:30px; width:auto; vertical-align:middle; }
+body a.egos-book-button:hover img, body a.egos-book-button:focus img { filter:invert(1); }
+@media (max-width:767px) {
+ body .egos-internal-hero .egos-internal-hero-bg { background-image:url('../images/bgoption-jpg.webp') !important; background-position:center !important; }
+ body .egos-internal-hero.mobile-title-right, body .egos-internal-hero.mobile-title-left { justify-content:center; }
+ body .egos-internal-hero > .egos-internal-hero-content, body .egos-internal-hero > div.egos-page-title-image { width:100%; max-width:100%; padding:15px; text-align:center; }
+ body .egos-internal-hero img.egos-page-title-image { max-width:85vw; margin:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .hero-area .hero-image-effect, .hero-area .single-hero-slide .slide-img, .hero-area .hero-logo-image { animation:none !important; opacity:1; }
+}
