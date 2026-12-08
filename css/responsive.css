@@ -75,3 +75,16 @@ body a.egos-book-button:hover img, body a.egos-book-button:focus img { filter:in
 @media (prefers-reduced-motion:reduce) {
  .hero-area .hero-image-effect, .hero-area .single-hero-slide .slide-img, .hero-area .hero-logo-image { animation:none !important; opacity:1; }
 }
+
+/* Navigation artwork alignment and explicit image sizing. */
+.header-area .classynav a.egos-nav-art { display:inline-flex; align-items:center; justify-content:center; }
+.header-area .classynav a.egos-nav-art img { display:block !important; flex:none; }
+.header-area .classynav a.egos-nav-art[href="performance.html"] img { height:24px; max-width:120px; transform:translateY(3px); }
+.header-area .classynav a.egos-nav-art[href="video.html"] img { transform:rotate(2deg); }
+.header-area .breakpoint-on .classynav ul li a.egos-nav-art { display:flex !important; justify-content:flex-start; align-items:center; }
+.header-area .breakpoint-on .classynav ul li a.egos-nav-art img { display:block !important; visibility:visible !important; opacity:1; height:20px; width:auto; max-width:105px; }
+.header-area .breakpoint-on .classynav ul li a.egos-nav-art[href="performance.html"] img { height:24px; max-width:120px; }
+body a.egos-follow-button { display:inline-block !important; width:min(280px,100%); height:auto !important; }
+body a.egos-follow-button img { display:block !important; visibility:visible !important; width:100% !important; height:auto !important; }
+body a.egos-book-button { display:inline-flex !important; align-items:center; justify-content:center; }
+body a.egos-book-button img { display:block !important; visibility:visible !important; height:30px !important; width:auto !important; }
