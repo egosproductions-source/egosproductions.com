@@ -17,7 +17,7 @@
 
 
     <!-- Favicon -->
-    <link rel="icon" href="img/core-img/favicon.ico">
+    <link rel="icon" href="images/egos-favicon.png?v=1">
 
 
     <!-- Main Stylesheet -->
@@ -41,12 +41,14 @@
     <link href='https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/monarch/palettes/purple.css' rel='stylesheet' />
     <!-- Small Internal Hero CSS -->
     <link rel="stylesheet" href="css/event-page.css">
-    <link rel="stylesheet" href="css/responsive.css?v=nav2">
+    <link rel="stylesheet" href="css/responsive.css?v=nav3">
     
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const calendarEl = document.getElementById("calendar");
         const calendar = new FullCalendar.Calendar(calendarEl, {
+          height: "auto",
+          aspectRatio: 1.65,
      googleCalendarApiKey: "AIzaSyAu6veWS899avI_eQdKPRb938eypzy77qA",
       events: {
           googleCalendarId: "5ae33f06b6ba49ee1f077c31c321829966601b6419a53ea7f5d7918280d917a4@group.calendar.google.com"
