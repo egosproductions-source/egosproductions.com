@@ -26,6 +26,15 @@
         content: ""; position: absolute; inset: 0; background: #000;
         z-index: 20; pointer-events: none;
       }
+      html.egos-desktop-loading body .hero-area .single-hero-slide > .slide-img {
+        opacity: 0 !important;
+      }
+      body .hero-area .single-hero-slide > .slide-img {
+        transition: opacity 1.2s ease-in-out !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body .hero-area .single-hero-slide > .slide-img { transition: none !important; }
+      }
     }
     </style>
     <script>
