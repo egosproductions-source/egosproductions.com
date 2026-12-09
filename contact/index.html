@@ -11,7 +11,42 @@
     <title>e-GoS — Contact</title>
 
 <link rel="icon" href="/images/favicon.png">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="preload" as="image" href="/images/g2header-jpg.webp" media="(min-width: 768px)" fetchpriority="high">
+<style>
+@media (min-width: 768px) {
+  body .egos-internal-hero { background-color: #000; }
+  html.egos-inner-hero-loading body .egos-internal-hero > .egos-internal-hero-bg { opacity: 0 !important; }
+  body .egos-internal-hero > .egos-internal-hero-bg { transition: opacity 1.2s ease-in-out !important; }
+  @media (prefers-reduced-motion: reduce) {
+    body .egos-internal-hero > .egos-internal-hero-bg { transition: none !important; }
+  }
+}
+</style>
+<script>
+(function () {
+  if (!window.matchMedia('(min-width: 768px)').matches) return;
+  var root = document.documentElement;
+  var img = new Image();
+  var timer;
+  function reveal() {
+    clearTimeout(timer);
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      root.classList.remove('egos-inner-hero-loading');
+    }); });
+  }
+  img.src = '/images/g2header-jpg.webp';
+  if (img.complete && img.naturalWidth) return;
+  root.classList.add('egos-inner-hero-loading');
+  timer = setTimeout(reveal, 8000);
+  function loaded() {
+    if (img.decode) img.decode().then(reveal, reveal); else reveal();
+  }
+  img.addEventListener('load', loaded, {once:true});
+  img.addEventListener('error', reveal, {once:true});
+  if (img.complete) { if (img.naturalWidth) loaded(); else reveal(); }
+})();
+</script>
+<link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/css/font-awesome.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
