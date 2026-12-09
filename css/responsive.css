@@ -100,3 +100,10 @@ button:hover, button:focus-visible, .btn:hover, .btn:focus-visible, .oneMusic-bt
  body section#contact.contact-area .oneMusic-btn {margin-top:10px!important;min-width:105px!important;height:36px!important;padding:0 12px!important;line-height:34px!important;}
  body section#contact.contact-area .contact-book-art {width:49px;height:24px;}
 }
+
+/* Stable mobile backgrounds and restored artwork */
+.header-area .classynav > ul > li > a .nav-title-home {width:84px;height:30px;}
+@media (max-width:991px), (hover:none) and (pointer:coarse) {
+ body .bg-fixed, body .bg-img, body .egos-internal-hero-bg, body .has-bg-img {background-attachment:scroll!important;}
+ body .egos-internal-hero .egos-internal-hero-bg {background-size:cover!important;background-position:center!important;}
+}
