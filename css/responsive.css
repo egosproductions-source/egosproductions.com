@@ -115,3 +115,13 @@ button:hover, button:focus-visible, .btn:hover, .btn:focus-visible, .oneMusic-bt
 body .egos-internal-hero img.see-egos-title {filter:drop-shadow(0 0 5px white) drop-shadow(0 0 12px white)!important;}
 @media(min-width:992px) and (min-height:501px) {body .hero-area .hero-logo-container {transform:translateY(-190px)!important;}}
 @media(max-width:991px) {body section#contact.contact-area .contact-book-art {width:76px;height:24px;} body section#contact.contact-area .get-in-touch-art {width:76px;} }
+
+/* Final targeted corrections */
+body .egos-internal-hero .egos-internal-hero-bg, body .hero-area .single-hero-slide, body .hero-area .bg-img {background-attachment:scroll!important;}
+.events-secondary-title {text-align:center;margin:0 auto 28px;padding:0 16px;}
+.events-secondary-title .see-egos-title {display:block;width:240px;max-width:100%;height:auto;margin:auto;filter:drop-shadow(0 0 5px white) drop-shadow(0 0 12px white);}
+.booking-heading-art {display:block;width:220px;max-width:100%;height:auto;margin:auto;filter:brightness(0) invert(1);}
+@media(max-width:991px){
+.header-area .breakpoint-on .classynav > ul > li > a {justify-content:center!important;padding-left:8px!important;padding-right:8px!important;}
+.header-area .breakpoint-on .classynav > ul > li > a .nav-title-home {margin:0 auto;}
+}
