@@ -94,7 +94,7 @@ button:hover, button:focus-visible, .btn:hover, .btn:focus-visible, .oneMusic-bt
  body .egos-internal-hero > .egos-internal-hero-content,body .egos-internal-hero > div.egos-page-title-image {position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0 20px!important;text-align:center!important;}
  body .egos-internal-hero > div.egos-page-title-image {filter:none;animation:none;}
  body .egos-internal-hero img.egos-page-title-image {display:block;margin:0 auto!important;max-width:80vw!important;max-height:150px;object-fit:contain;transform:none!important;}
- body section#contact.contact-area {min-height:250px!important;padding:28px 0!important;background-size:cover!important;background-position:center!important;}
+ body section#contact.contact-area {min-height:250px!important;padding:28px 0!important;background-size: 180% auto !important;background-position:center!important;}
  body section#contact.contact-area .section-heading {margin:0!important;}
  body section#contact.contact-area .section-heading h2 {font-size:18px!important;margin:0!important;line-height:1.3;}
  body section#contact.contact-area .oneMusic-btn {margin-top:10px!important;min-width:105px!important;height:36px!important;padding:0 12px!important;line-height:34px!important;}
