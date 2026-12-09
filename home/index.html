@@ -16,6 +16,25 @@
     <link rel="preload" as="image" href="/images/g%20(4)-jpg.webp" fetchpriority="high">
     <link rel="preload" as="image" href="/images/longlogomerge1-png.webp" fetchpriority="high">
 
+    <!-- Desktop-only first-paint guard. -->
+    <style>
+    @media (min-width: 768px) {
+      html.egos-desktop-loading, html.egos-desktop-loading body { background-color: #000 !important; }
+      body .preloader { background-color: #000 !important; }
+      body .preloader .lds-ellipsis div { background-color: #fff !important; }
+      html.egos-desktop-loading body .hero-area .single-hero-slide::before {
+        content: ""; position: absolute; inset: 0; background: #000;
+        z-index: 20; pointer-events: none;
+      }
+    }
+    </style>
+    <script>
+    if (window.matchMedia('(min-width: 768px)').matches) {
+      document.documentElement.classList.add('egos-desktop-loading');
+      setTimeout(function () { document.documentElement.classList.remove('egos-desktop-loading'); }, 8000);
+    }
+    </script>
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="/style.css">
 
@@ -504,6 +523,7 @@
         document.body.classList.add('egos-desktop-entrance-done');
         effect.style.willChange = 'auto';
       }, {once:true});
+      document.documentElement.classList.remove('egos-desktop-loading');
       document.body.classList.add('egos-hero-ready');
     }); });
   }
