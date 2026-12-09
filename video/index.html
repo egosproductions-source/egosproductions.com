@@ -22,10 +22,16 @@
 <style>
 @media (min-width: 768px) {
   body .egos-internal-hero { background-color: #000; }
-  html.egos-inner-hero-loading body .egos-internal-hero > .egos-internal-hero-bg { opacity: 0 !important; }
-  body .egos-internal-hero > .egos-internal-hero-bg { transition: opacity 1.2s ease-in-out !important; }
+  html.egos-inner-hero-loading body .egos-internal-hero > .egos-internal-hero-bg {
+    opacity: 0 !important; will-change: opacity;
+  }
+  html.egos-inner-hero-reveal body .egos-internal-hero > .egos-internal-hero-bg {
+    animation: egosInnerHeroReveal 1.2s ease-in-out both;
+    will-change: opacity;
+  }
+  @keyframes egosInnerHeroReveal { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    body .egos-internal-hero > .egos-internal-hero-bg { transition: none !important; }
+    html.egos-inner-hero-reveal body .egos-internal-hero > .egos-internal-hero-bg { animation: none; }
   }
 }
 </style>
@@ -33,24 +39,40 @@
 (function () {
   if (!window.matchMedia('(min-width: 768px)').matches) return;
   var root = document.documentElement;
+  root.classList.add('egos-inner-hero-loading');
   var img = new Image();
-  var timer;
-  function reveal() {
-    clearTimeout(timer);
+  var assets = new Promise(function (resolve) {
+    function loaded() { if (img.decode) img.decode().then(resolve, resolve); else resolve(); }
+    img.addEventListener('load', loaded, {once:true});
+    img.addEventListener('error', resolve, {once:true});
+    img.src = '/images/g3header-jpg.webp';
+    if (img.complete) { if (img.naturalWidth) loaded(); else resolve(); }
+  });
+  var dom = new Promise(function(resolve) {
+    if (document.readyState !== 'loading') resolve();
+    else document.addEventListener('DOMContentLoaded', resolve, {once:true});
+  });
+  var loaderGone = dom.then(function () {
+    return new Promise(function(resolve) {
+      var loader = document.querySelector('.preloader');
+      if (!loader) return resolve();
+      var observer = new MutationObserver(function () {
+        if (!loader.isConnected || getComputedStyle(loader).display === 'none') finish();
+      });
+      var timer = setTimeout(finish, 2500);
+      function finish() { clearTimeout(timer); observer.disconnect(); resolve(); }
+      observer.observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['style']});
+    });
+  });
+  var timeout;
+  Promise.race([Promise.all([assets, loaderGone]), new Promise(function(resolve){timeout=setTimeout(resolve,8000);})]).then(function () {
+    clearTimeout(timeout);
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       root.classList.remove('egos-inner-hero-loading');
+      root.classList.add('egos-inner-hero-reveal');
+      setTimeout(function(){root.classList.remove('egos-inner-hero-reveal');},1400);
     }); });
-  }
-  img.src = '/images/g3header-jpg.webp';
-  if (img.complete && img.naturalWidth) return;
-  root.classList.add('egos-inner-hero-loading');
-  timer = setTimeout(reveal, 8000);
-  function loaded() {
-    if (img.decode) img.decode().then(reveal, reveal); else reveal();
-  }
-  img.addEventListener('load', loaded, {once:true});
-  img.addEventListener('error', reveal, {once:true});
-  if (img.complete) { if (img.naturalWidth) loaded(); else reveal(); }
+  });
 })();
 </script>
 <link rel="stylesheet" href="/style.css">
