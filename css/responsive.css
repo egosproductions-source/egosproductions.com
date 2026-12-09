@@ -187,5 +187,5 @@ body .egos-internal-hero .egos-internal-hero-bg, body .hero-area .single-hero-sl
   body .egos-visual-gallery .egos-archive-heading img.egos-page-title-image {display:block!important;visibility:visible!important;opacity:1!important;width:160px;max-width:85vw;height:auto;margin:0 auto;}
 }
 @media (max-width:991px) and (prefers-reduced-motion:reduce) {
-  body section#contact.contact-area.bg-fixed {background-position:center!important;}
+  body section#contact.contact-area.bg-fixed {background-position:center bottom !important;}
 }
