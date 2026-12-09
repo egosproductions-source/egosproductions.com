@@ -175,3 +175,14 @@ body .egos-internal-hero .egos-internal-hero-bg, body .hero-area .single-hero-sl
   }
   body .header-area .breakpoint-on .classy-menu .mobile-menu-logo img {display:block!important; width:100%; height:auto; filter:brightness(0) invert(1)!important;}
 }
+
+/* Targeted mobile corrections: home framing, booking parallax, menu footer. */
+@media (max-width:991px) {
+  body .hero-area .single-hero-slide .slide-img {background-size:cover!important;background-position:center center!important;}
+  body section#contact.contact-area.bg-fixed {background-size:auto 190%!important;background-position:center var(--egos-scroll-position,50%)!important;}
+  body .header-area .breakpoint-on .classy-menu .header-social-links {margin:24px 0 8px!important;}
+  body .egos-visual-gallery .egos-archive-heading img.egos-page-title-image {display:block!important;visibility:visible!important;opacity:1!important;width:160px;max-width:85vw;height:auto;margin:0 auto;}
+}
+@media (max-width:991px) and (prefers-reduced-motion:reduce) {
+  body section#contact.contact-area.bg-fixed {background-position:center!important;}
+}
