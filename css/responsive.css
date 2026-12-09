@@ -90,7 +90,7 @@ button:hover, button:focus-visible, .btn:hover, .btn:focus-visible, .oneMusic-bt
  .header-area .breakpoint-on .classynav > ul > li > a {justify-content:flex-start;padding-left:20px;min-height:40px;}
  .header-area .breakpoint-on .classynav > ul > li > a .nav-home-text {text-align:left;}
  body .egos-internal-hero.mobile-title-right,body .egos-internal-hero.mobile-title-left {justify-content:center!important;align-items:center!important;}
- body .egos-internal-hero .egos-internal-hero-bg {background-image:url('../images/bgoption-jpg.webp')!important;background-position:center!important;background-size:cover!important;}
+ body .egos-internal-hero .egos-internal-hero-bg {background-image:url('../images/mobile.webp')!important;background-position:center!important;background-size:cover!important;}
  body .egos-internal-hero > .egos-internal-hero-content,body .egos-internal-hero > div.egos-page-title-image {position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0 20px!important;text-align:center!important;}
  body .egos-internal-hero > div.egos-page-title-image {filter:none;animation:none;}
  body .egos-internal-hero img.egos-page-title-image {display:block;margin:0 auto!important;max-width:80vw!important;max-height:150px;object-fit:contain;transform:none!important;}
@@ -107,3 +107,11 @@ button:hover, button:focus-visible, .btn:hover, .btn:focus-visible, .oneMusic-bt
  body .bg-fixed, body .bg-img, body .egos-internal-hero-bg, body .has-bg-img {background-attachment:scroll!important;}
  body .egos-internal-hero .egos-internal-hero-bg {background-size:cover!important;background-position:center!important;}
 }
+
+/* Coordinated title artwork */
+.get-in-touch-art {display:block;width:100px;max-width:100%;height:auto;margin:0 auto;filter:none!important;animation:none!important;}
+.home-follow-title img {filter:none!important;animation:none!important;}
+.contact-area .contact-book-art {width:112px;height:32px;object-fit:contain;}
+body .egos-internal-hero img.see-egos-title {filter:drop-shadow(0 0 5px white) drop-shadow(0 0 12px white)!important;}
+@media(min-width:992px) and (min-height:501px) {body .hero-area .hero-logo-container {transform:translateY(-190px)!important;}}
+@media(max-width:991px) {body section#contact.contact-area .contact-book-art {width:76px;height:24px;} body section#contact.contact-area .get-in-touch-art {width:76px;} }
