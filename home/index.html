@@ -42,8 +42,26 @@
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 }
+
+/* Desktop only: start the entrance after assets and the loader are ready. */
+@media (min-width: 768px) {
+  body .hero-area .single-hero-slide { background-color: #000; }
+  body .hero-area .hero-image-effect { animation: none; opacity: 0; transform: translate3d(0,70px,0); }
+  body.egos-hero-ready .hero-area .hero-image-effect { animation: egosDesktopEntrance 1.5s ease-out forwards; will-change: transform, opacity; }
+  body .hero-area .hero-logo-image { animation: none; filter: drop-shadow(0 0 4px rgba(255,255,255,.65)) drop-shadow(0 0 12px rgba(255,255,255,.45)) drop-shadow(0 0 24px rgba(255,255,255,.25)); }
+  body.egos-desktop-entrance-done .hero-area .hero-logo-image { animation: eGosLogoGlow 3s ease-in-out infinite; }
+  @keyframes egosDesktopEntrance {
+    from { opacity: 0; transform: translate3d(0,70px,0); }
+    to { opacity: 1; transform: translate3d(0,0,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body .hero-area .hero-image-effect, body.egos-hero-ready .hero-area .hero-image-effect { animation: none; opacity: 1; transform: none; }
+    body.egos-desktop-entrance-done .hero-area .hero-logo-image { animation: none; }
+  }
+}
 </style>
 <noscript><style>@media(max-width:767px){body .hero-area .hero-image-effect{animation:egosSmoothEntrance 1.5s ease-out forwards}}</style></noscript>
+<noscript><style>@media(min-width:768px){body .hero-area .hero-image-effect{animation:eGosHeroEntrance 1.5s ease-out forwards}}</style></noscript>
 </head>
 
 <body>
@@ -463,6 +481,40 @@
     var observer = new MutationObserver(function(){if (!loader.isConnected){observer.disconnect();start();}});
     observer.observe(document.body,{childList:true,subtree:true});
     setTimeout(function(){observer.disconnect();start();}, 1200);
+  });
+})();
+</script>
+<script>
+(function () {
+  if (!window.matchMedia('(min-width: 768px)').matches) return;
+  var logo = document.querySelector('.hero-logo-image');
+  var effect = document.querySelector('.hero-image-effect');
+  var bg = new Image();
+  function ready(img) {
+    return new Promise(function(resolve) {
+      function finish() { if (img.decode) img.decode().then(resolve, resolve); else resolve(); }
+      if (img.complete && img.naturalWidth) finish();
+      else { img.addEventListener('load', finish, {once:true}); img.addEventListener('error', resolve, {once:true}); }
+    });
+  }
+  bg.src = '/images/g%20(4)-jpg.webp';
+  function start() {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      effect.addEventListener('animationend', function () {
+        document.body.classList.add('egos-desktop-entrance-done');
+        effect.style.willChange = 'auto';
+      }, {once:true});
+      document.body.classList.add('egos-hero-ready');
+    }); });
+  }
+  Promise.race([Promise.all([ready(bg), ready(logo)]), new Promise(function(resolve){setTimeout(resolve,4500);})]).then(function () {
+    var loader = document.querySelector('.preloader');
+    if (!loader) return start();
+    var started = false;
+    function finish() { if (started) return; started = true; observer.disconnect(); start(); }
+    var observer = new MutationObserver(function () { if (!loader.isConnected) finish(); });
+    observer.observe(document.body, {childList:true,subtree:true});
+    setTimeout(finish, 2000);
   });
 })();
 </script>
